@@ -88,12 +88,11 @@ flowchart LR
 
 Request flow:
 1. The local Flask frontend authenticates a shared workshop identity with Cognito, looks up the deployed runtime ARN, and renders the access token and ARN into the browser page. Flask does not proxy chat requests: the browser sends the prompt, session ID and bearer JWT directly to the runtime endpoint; the AgentCore CLI is an alternative client.
-2. The runtime uses the token's subject as the Memory actor ID, falling back to email if the subject is absent. Its session manager loads relevant facts and summaries for that user.
-3. The agent calls Bedrock and picks tools. Local tools answer return-policy and product questions. Warranty, refund and web-search tools are configured as gateway targets.
-4. The runtime forwards the bearer JWT to the gateway. The configured policy engine runs in enforce mode, with policies for warranty checks and refunds under $100; the gateway then routes permitted tool calls to their targets.
-5. The conversation is saved to Memory. The memory strategies extract facts and summaries asynchronously, which can take a couple of minutes.
-6. The runtime streams the response back as server-sent events. The browser parses the SSE data chunks and renders them in the chat UI; `sse.jq` converts CLI output into plain text.
-7. OpenTelemetry instrumentation (`aws-opentelemetry-distro`) sends runtime telemetry to AgentCore Observability, which is viewable in CloudWatch Omni. AgentCore online evaluations score interactions for goal success, correctness, tool selection, and conciseness.
+2. The agent calls Bedrock and picks tools. Local tools answer return-policy and product questions. Warranty, refund and web-search tools are configured as gateway targets.
+3. The runtime forwards the bearer JWT to the gateway. The configured policy engine runs in enforce mode, with policies for warranty checks and refunds under $100; the gateway then routes permitted tool calls to their targets.
+4. The conversation is saved to Memory. The memory strategies extract facts and summaries asynchronously, which can take a couple of minutes.
+5. The runtime streams the response back as server-sent events. The browser parses the SSE data chunks and renders them in the chat UI; `sse.jq` converts CLI output into plain text.
+6. OpenTelemetry instrumentation (`aws-opentelemetry-distro`) sends runtime telemetry to AgentCore Observability, which is viewable in CloudWatch Omni. AgentCore online evaluations score interactions for goal success, correctness, tool selection, and conciseness.
 
 The existing prerequisites stack supplies the Lambda functions and their SSM parameters. The policy statements reference a specific gateway ARN, so their effective behavior depends on the deployed gateway matching that configuration. The frontend is a workshop implementation using a shared identity, not per-user login.
 
