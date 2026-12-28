@@ -1,0 +1,39 @@
+# Local environment (never commit secrets)
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Local editor and OS files
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node
+node_modules/
+
+# Local logs
+*.log
+
+# AgentCore CLI state (ignore local scratch like traces/logs, but commit the
+# deployed-state binding so a target's stack + credential ARNs are shared)
+agentcore/.cli/*
+!agentcore/.cli/deployed-state.json
+
+# AgentCore build cache (CodeZip dependency staging)
+agentcore/.cache/
+
+# CDK
+agentcore/cdk/cdk.out/
